@@ -1,5 +1,5 @@
-/* ============================================================
-   APIvue landing — editorial sections, product surfaces,
+﻿/* ============================================================
+   APIvue landing â€” editorial sections, product surfaces,
    preview, FAQ, closing sequence and responsive behaviour.
    Scoped to the landing page by class namespace.
    ============================================================ */
@@ -51,7 +51,7 @@
 }
 
 /* ------------------------------------------------------------
-   01 — Ecosystem relay
+   01 â€” Ecosystem relay
    ------------------------------------------------------------ */
 
 .av-relay-wrap {
@@ -410,7 +410,7 @@
 }
 
 /* ------------------------------------------------------------
-   02 — Unified signal board
+   02 â€” Unified signal board
    ------------------------------------------------------------ */
 
 .av-board-wrap {
@@ -934,7 +934,7 @@
 }
 
 /* ------------------------------------------------------------
-   03 — Built for developers
+   03 â€” Built for developers
    ------------------------------------------------------------ */
 
 .av-built__label {
@@ -1233,7 +1233,7 @@
 }
 
 /* ------------------------------------------------------------
-   Product window — shared shell
+   Product window â€” shared shell
    ------------------------------------------------------------ */
 
 .av-window {
@@ -2406,7 +2406,7 @@
 }
 
 /* ------------------------------------------------------------
-   04 — Product preview
+   04 â€” Product preview
    ------------------------------------------------------------ */
 
 .av-preview {
@@ -2619,7 +2619,7 @@
 }
 
 /* ------------------------------------------------------------
-   05 — FAQ
+   05 â€” FAQ
    ------------------------------------------------------------ */
 
 .av-faq__grid {
@@ -2824,7 +2824,7 @@
 }
 
 /* ------------------------------------------------------------
-   06 — Closing sequence
+   06 â€” Closing sequence
    ------------------------------------------------------------ */
 
 .av-final {
@@ -4402,136 +4402,4 @@
     transform: none;
   }
 }
-
-.av-journey.is-static {
-  height: auto;
-  min-height: 0;
-}
-
-.av-journey.is-static .av-journey__sticky {
-  position: relative;
-  height: auto;
-  min-height: 100svh;
-  overflow: visible;
-  display: flex;
-  flex-direction: column;
-}
-
-.av-journey.is-static .av-journey__sky {
-  position: absolute;
-  inset: 0;
-  height: 100%;
-}
-
-.av-journey.is-static .av-scene {
-  position: relative;
-  inset: auto;
-  order: 1;
-  flex: none;
-  height: clamp(460px, 68svh, 640px);
-  margin-top: 4px;
-}
-
-.av-journey.is-static .av-hero {
-  position: relative;
-  inset: auto;
-  order: 0;
-  min-height: 0;
-  padding: clamp(122px, 15vh, 158px) var(--av-gutter) 0;
-  opacity: 1 !important;
-  transform: none !important;
-  filter: none !important;
-}
-
-.av-journey.is-static .av-hub {
-  opacity: 1 !important;
-}
-
-.av-journey.is-static .av-node {
-  opacity: 1 !important;
-  transform: translate(-50%, -50%) scale(var(--node-scale, 1)) !important;
-}
-
-.av-journey.is-static .av-wire {
-  opacity: 1 !important;
-}
-
-.av-journey.is-static .av-wire__glow,
-.av-journey.is-static .av-wire__line {
-  stroke-dashoffset: 0 !important;
-}
-
-.av-journey.is-static .av-wire__pulse {
-  display: none;
-}
-
-.av-journey.is-static .av-chip,
-.av-journey.is-static .av-scroll-hint,
-.av-journey.is-static .av-journey__rail,
-.av-journey.is-static .av-journey__reveal-head {
-  display: none;
-}
-
-.av-journey.is-static .av-stage {
-  position: relative;
-  left: auto;
-  bottom: auto;
-  z-index: 10;
-  order: 2;
-  width: min(900px, 100% - var(--av-gutter) * 2);
-  margin: 0 auto;
-  padding: 24px 0 64px;
-}
-
-.av-journey.is-static .av-stage::before {
-  display: none;
-}
-
-.av-journey.is-static .av-stage__stack {
-  min-height: 0;
-}
-
-.av-journey.is-static .av-stage__item {
-  position: relative;
-  left: auto;
-  bottom: auto;
-  opacity: 1 !important;
-  transform: none !important;
-  margin-bottom: 28px;
-  padding-top: 28px;
-  border-top: 1px solid rgba(62, 99, 131, 0.16);
-}
-
-.av-journey.is-static .av-stage__content h2 {
-  font-size: clamp(24px, 3vw, 34px);
-}
-
-.av-journey.is-static .av-stage__content p {
-  max-width: 540px;
-  font-size: 14px;
-}
-
-.av-journey.is-static .av-stage__signature {
-  display: none;
-}
-
-.av-journey.is-static .av-journey__dashboard {
-  position: relative;
-  inset: auto;
-  z-index: 10;
-  order: 3;
-  opacity: 1 !important;
-  transform: none !important;
-  pointer-events: auto;
-  padding: 0 var(--av-gutter) 80px;
-  background: var(--av-bg);
-}
-
-.av-journey.is-static .av-journey__dashboard .av-window {
-  width: min(1160px, 100%);
-  margin-inline: auto;
-}
-
-
-
 

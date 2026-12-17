@@ -1,9 +1,12 @@
 import { useEffect, useState } from 'react';
 import '@/components/landing/landing.css';
 import '@/components/landing/landing-sections.css';
+import '@/components/landing/landing-atlas.css';
+import '@/components/landing/landing-journey.css';
 import { LandingHeader } from '@/components/landing/LandingHeader';
 import { HeroJourney } from '@/components/landing/HeroJourney';
 import {
+  AboutSection,
   BuiltSection,
   EcosystemSection,
   UnifiedViewSection,
@@ -99,8 +102,9 @@ export function LandingPage() {
         <HeroJourney ready={ready} />
         <EcosystemSection />
         <UnifiedViewSection />
-        <BuiltSection />
         <PreviewSection />
+        <BuiltSection />
+        <AboutSection />
         <FaqSection />
         <FinalCta />
       </main>

@@ -57,11 +57,18 @@ const recentActivity = [
     meta: '+18',
   },
   {
-    platform: 'hackerrank' as const,
-    title: 'Earned Problem Solving badge',
-    detail: 'Gold · Algorithms track',
+    platform: 'tryhackme' as const,
+    title: 'Completed “Intro to Cyber Security”',
+    detail: 'Learning path · 4 rooms · 1h 12m',
     time: '3h',
-    meta: '+1',
+    meta: '+4',
+  },
+  {
+    platform: 'hackthebox' as const,
+    title: 'Rooted “Cap” machine',
+    detail: 'Linux · Hard · user + root',
+    time: '5h',
+    meta: '+2',
   },
 ];
 
@@ -101,20 +108,19 @@ function SourceRow() {
   return (
     <div className="av-window__sources-row">
       <div className="av-window__source-avatars">
-        {['github', 'leetcode', 'codeforces', 'hackerrank'] .map((id) => (
+        {platforms.map((platform, index) => (
           <span
-            key={id}
+            key={platform.id}
             className="av-window__source-avatar"
-            style={{ zIndex: 10 - ['github', 'leetcode', 'codeforces', 'hackerrank'].indexOf(id) }}
+            style={{ zIndex: 10 - index }}
           >
-            <PlatformGlyph id={id as (typeof platforms)[number]['id']} />
+            <PlatformGlyph id={platform.id} />
           </span>
         ))}
-        <span className="av-window__source-more">+2</span>
       </div>
       <span className="av-window__source-copy">
         <span className="av-window__live-dot" />
-        6 sources composing one view
+        5 sources composing one view
       </span>
       <span className="av-window__sample">Sample data</span>
     </div>
@@ -163,7 +169,7 @@ function OverviewView() {
           label="Problems solved"
           value="2,481"
           delta="+64"
-          detail="across 4 platforms"
+          detail="across 2 problem platforms"
           spark={[8, 12, 11, 16, 14, 20, 19, 24, 22, 28, 26, 31]}
         />
         <KpiCard
@@ -295,7 +301,7 @@ function ActivityView() {
       <div className="av-kpi-grid av-kpi-grid--three">
         <KpiCard label="Events this month" value="1,284" delta="+18.2%" detail="normalised across sources" />
         <KpiCard label="Most active day" value="Wed" delta="62 events" detail="consistent weekly rhythm" />
-        <KpiCard label="Signal sources" value="6" delta="all healthy" detail="last composed 2m ago" />
+        <KpiCard label="Signal sources" value="5" delta="all healthy" detail="last composed 2m ago" />
       </div>
 
       <div className="av-window__grid av-window__grid--activity">
@@ -334,11 +340,11 @@ function ActivityView() {
           </div>
           <div className="av-breakdown">
             {[
-              { id: 'github' as const, label: 'GitHub', value: '48%', width: '48%' },
+              { id: 'github' as const, label: 'GitHub', value: '38%', width: '38%' },
               { id: 'leetcode' as const, label: 'LeetCode', value: '24%', width: '24%' },
-              { id: 'codeforces' as const, label: 'Codeforces', value: '16%', width: '16%' },
-              { id: 'hackerrank' as const, label: 'HackerRank', value: '8%', width: '8%' },
-              { id: 'codechef' as const, label: 'CodeChef', value: '4%', width: '4%' },
+              { id: 'codeforces' as const, label: 'Codeforces', value: '18%', width: '18%' },
+              { id: 'tryhackme' as const, label: 'TryHackMe', value: '12%', width: '12%' },
+              { id: 'hackthebox' as const, label: 'Hack The Box', value: '8%', width: '8%' },
             ].map((row) => (
               <div key={row.id} className="av-breakdown__row">
                 <span className="av-breakdown__icon"><PlatformGlyph id={row.id} /></span>
@@ -478,7 +484,7 @@ export function ProductWindow({
             </span>
             <span>
               <Plug size={13} aria-hidden="true" /> Sources
-              <i className="av-window__nav-count">6</i>
+              <i className="av-window__nav-count">5</i>
             </span>
             <span>
               <BarChart3 size={13} aria-hidden="true" /> Progress
@@ -487,7 +493,7 @@ export function ProductWindow({
 
           <div className="av-window__side-label">Sources</div>
           <div className="av-window__side-sources">
-            {platforms.slice(0, 4).map((platform) => (
+            {platforms.map((platform) => (
               <span key={platform.id}>
                 <i className="av-window__side-source-icon">
                   <PlatformGlyph id={platform.id} />
@@ -496,7 +502,6 @@ export function ProductWindow({
                 <Check size={10} aria-hidden="true" />
               </span>
             ))}
-            <span className="av-window__side-muted">+ 2 more</span>
           </div>
 
           <div className="av-window__side-foot">

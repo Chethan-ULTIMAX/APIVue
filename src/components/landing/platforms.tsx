@@ -1,17 +1,19 @@
 import type { ReactNode } from 'react';
 
 /* ============================================================
-   Platform identities used by the APIvue landing experience.
-   These are illustrative representations, not live integrations.
+   Platform and kingdom identities used by the APIvue landing
+   experience. These are illustrative representations, not live
+   integrations.
    ============================================================ */
 
 export type PlatformId =
   | 'github'
-  | 'leetcode'
   | 'codeforces'
-  | 'hackerrank'
-  | 'codechef'
-  | 'atcoder';
+  | 'leetcode'
+  | 'tryhackme'
+  | 'hackthebox';
+
+export type KingdomId = 'development' | 'cp' | 'security' | 'apivue';
 
 export interface Platform {
   id: PlatformId;
@@ -21,7 +23,18 @@ export interface Platform {
   metric: string;
   metricLabel: string;
   contribution: string;
-  tone: 'ink' | 'slate' | 'blue';
+  tone: 'ink' | 'slate' | 'blue' | 'teal' | 'indigo';
+  kingdom: Exclude<KingdomId, 'apivue'>;
+}
+
+export interface Kingdom {
+  id: KingdomId;
+  index: string;
+  name: string;
+  shortName: string;
+  platforms: PlatformId[];
+  description: string;
+  route: string;
 }
 
 export const platforms: Platform[] = [
@@ -29,21 +42,12 @@ export const platforms: Platform[] = [
     id: 'github',
     name: 'GitHub',
     code: 'GH',
-    kind: 'Code hosting',
+    kind: 'Development',
     metric: '1,284',
     metricLabel: 'commits this month',
-    contribution: 'Repositories, commits, pull requests',
+    contribution: 'Repositories, commits and pull requests',
     tone: 'ink',
-  },
-  {
-    id: 'leetcode',
-    name: 'LeetCode',
-    code: 'LC',
-    kind: 'Problem solving',
-    metric: '2,481',
-    metricLabel: 'problems solved',
-    contribution: 'Problems, difficulty, streaks',
-    tone: 'slate',
+    kingdom: 'development',
   },
   {
     id: 'codeforces',
@@ -52,43 +56,90 @@ export const platforms: Platform[] = [
     kind: 'Competitive programming',
     metric: '1,842',
     metricLabel: 'current rating',
-    contribution: 'Contests, ratings, problem tags',
+    contribution: 'Contests, ratings and problem tags',
     tone: 'blue',
+    kingdom: 'cp',
   },
   {
-    id: 'hackerrank',
-    name: 'HackerRank',
-    code: 'HR',
-    kind: 'Skill tracks',
-    metric: '5',
-    metricLabel: 'skill badges',
-    contribution: 'Tracks, badges, certifications',
+    id: 'leetcode',
+    name: 'LeetCode',
+    code: 'LC',
+    kind: 'Problem solving',
+    metric: '2,481',
+    metricLabel: 'problems solved',
+    contribution: 'Problems, difficulty and streaks',
     tone: 'slate',
+    kingdom: 'cp',
   },
   {
-    id: 'codechef',
-    name: 'CodeChef',
-    code: 'CC',
-    kind: 'Contests',
-    metric: '1,736',
-    metricLabel: 'peak rating',
-    contribution: 'Contests, practice, ratings',
-    tone: 'blue',
+    id: 'tryhackme',
+    name: 'TryHackMe',
+    code: 'THM',
+    kind: 'Security learning',
+    metric: '128',
+    metricLabel: 'rooms completed',
+    contribution: 'Learning paths, rooms and labs',
+    tone: 'teal',
+    kingdom: 'security',
   },
   {
-    id: 'atcoder',
-    name: 'AtCoder',
-    code: 'AT',
-    kind: 'Contests',
-    metric: '1,212',
-    metricLabel: 'rated contests',
-    contribution: 'Rated contests, progress',
-    tone: 'ink',
+    id: 'hackthebox',
+    name: 'Hack The Box',
+    code: 'HTB',
+    kind: 'Security practice',
+    metric: '42',
+    metricLabel: 'machines rooted',
+    contribution: 'Machines, challenges and rankings',
+    tone: 'indigo',
+    kingdom: 'security',
+  },
+];
+
+export const kingdoms: Kingdom[] = [
+  {
+    id: 'development',
+    index: '01',
+    name: 'Development Kingdom',
+    shortName: 'Development',
+    platforms: ['github'],
+    description: 'Where your work begins.',
+    route: 'Repositories, contributions and the work you build.',
+  },
+  {
+    id: 'cp',
+    index: '02',
+    name: 'CP & DSA Kingdom',
+    shortName: 'CP & DSA',
+    platforms: ['codeforces', 'leetcode'],
+    description: 'Two routes. One problem-solving discipline.',
+    route: 'Contests, algorithms and the progress you earn.',
+  },
+  {
+    id: 'security',
+    index: '03',
+    name: 'Cybersecurity Kingdom',
+    shortName: 'Cybersecurity',
+    platforms: ['tryhackme', 'hackthebox'],
+    description: 'Knowledge becomes practice.',
+    route: 'Learning paths, labs and challenges that test you.',
+  },
+  {
+    id: 'apivue',
+    index: '04',
+    name: 'APIvue Kingdom',
+    shortName: 'APIvue',
+    platforms: [],
+    description: 'The connected intelligence layer.',
+    route: 'Five sources become one continuous developer view.',
   },
 ];
 
 export function getPlatform(id: PlatformId): Platform {
   return platforms.find((platform) => platform.id === id) ?? platforms[0];
+}
+
+export function getKingdom(id: KingdomId): Kingdom {
+  return kingdoms.find((kingdom) => kingdom.id === id) ?? kingdoms[0];
 }
 
 /* ------------------------------------------------------------
@@ -118,32 +169,22 @@ function CodeforcesGlyph() {
   );
 }
 
-function HackerRankGlyph() {
+function TryHackMeGlyph() {
   return (
     <>
-      <path d="m12 3.4 7.3 4.2v8.8L12 20.6l-7.3-4.2V7.6L12 3.4Z" />
-      <path d="M9.2 8.5v7M14.8 8.5v7M9.2 12h5.6" strokeLinecap="round" />
+      <path d="m12 3.2 7.2 4.1v9.4L12 20.8l-7.2-4.1V7.3L12 3.2Z" />
+      <path d="M8.7 12h4.1l2.5-3.2" strokeLinecap="round" strokeLinejoin="round" />
+      <path d="M12.8 12v4.2" strokeLinecap="round" />
     </>
   );
 }
 
-function CodeChefGlyph() {
+function HackTheBoxGlyph() {
   return (
     <>
-      <path d="M5.2 16.8a6.8 6.8 0 1 1 13.6 0" />
-      <path d="M4.2 17h15.6" strokeLinecap="round" />
-      <path d="M10 13.5c0-1.1.9-2 2-2s2 .9 2 2" strokeLinecap="round" />
-      <path d="M12 17v2.4" strokeLinecap="round" />
-    </>
-  );
-}
-
-function AtCoderGlyph() {
-  return (
-    <>
-      <rect x="3.4" y="3.4" width="17.2" height="17.2" rx="5" />
-      <path d="M8 16.4 12 7.6l4 8.8" strokeLinecap="round" strokeLinejoin="round" />
-      <path d="M9.7 13.6h4.6" strokeLinecap="round" />
+      <path d="m12 2.8 8 4.5v9.4l-8 4.5-8-4.5V7.3l8-4.5Z" />
+      <circle cx="12" cy="11.1" r="2.1" />
+      <path d="M12 13.2v4" strokeLinecap="round" />
     </>
   );
 }
@@ -175,14 +216,11 @@ export function PlatformGlyph({
     case 'codeforces':
       glyph = <CodeforcesGlyph />;
       break;
-    case 'hackerrank':
-      glyph = <HackerRankGlyph />;
+    case 'tryhackme':
+      glyph = <TryHackMeGlyph />;
       break;
-    case 'codechef':
-      glyph = <CodeChefGlyph />;
-      break;
-    case 'atcoder':
-      glyph = <AtCoderGlyph />;
+    case 'hackthebox':
+      glyph = <HackTheBoxGlyph />;
       break;
     default:
       glyph = null;
@@ -202,39 +240,3 @@ export function PlatformGlyph({
     </svg>
   );
 }
-
-/* ------------------------------------------------------------
-   Native positions inside the pinned 3D stage, expressed as
-   percentages so the SVG wiring and the DOM nodes always agree.
-   ------------------------------------------------------------ */
-
-export interface ScenePosition {
-  x: number;
-  y: number;
-  z: number;
-  rx: number;
-  ry: number;
-  rz: number;
-  scale: number;
-  delay: number;
-}
-
-export const desktopScenePositions: Record<PlatformId | 'hub', ScenePosition> = {
-  github: { x: 24.5, y: 27, z: 30, rx: 9, ry: 15, rz: -2.4, scale: 1, delay: 0 },
-  leetcode: { x: 76.5, y: 24, z: 90, rx: 7, ry: -14, rz: 2.2, scale: 1.02, delay: 0.025 },
-  codeforces: { x: 20.5, y: 65, z: 120, rx: 8, ry: 13, rz: 1.6, scale: 0.94, delay: 0.05 },
-  hackerrank: { x: 80.5, y: 63, z: -20, rx: 10, ry: -12, rz: -1.8, scale: 0.94, delay: 0.075 },
-  codechef: { x: 11.5, y: 43.5, z: -130, rx: 6, ry: 18, rz: 3, scale: 0.74, delay: 0.1 },
-  atcoder: { x: 88.5, y: 42, z: -100, rx: 6, ry: -18, rz: -3, scale: 0.74, delay: 0.125 },
-  hub: { x: 50, y: 55, z: 0, rx: 0, ry: 0, rz: 0, scale: 1, delay: 0 },
-};
-
-export const mobileScenePositions: Record<PlatformId | 'hub', ScenePosition> = {
-  github: { x: 20, y: 31, z: 30, rx: 8, ry: 14, rz: -2, scale: 0.78, delay: 0 },
-  leetcode: { x: 80, y: 30, z: 60, rx: 7, ry: -14, rz: 2, scale: 0.78, delay: 0.03 },
-  codeforces: { x: 23, y: 71, z: 40, rx: 8, ry: 12, rz: 1.5, scale: 0.74, delay: 0.06 },
-  hackerrank: { x: 77, y: 70, z: 20, rx: 8, ry: -12, rz: -1.5, scale: 0.74, delay: 0.09 },
-  codechef: { x: 19, y: 45, z: -130, rx: 6, ry: 18, rz: 3, scale: 0.62, delay: 0.1 },
-  atcoder: { x: 81, y: 44, z: -100, rx: 6, ry: -18, rz: -3, scale: 0.62, delay: 0.12 },
-  hub: { x: 50, y: 53, z: 0, rx: 0, ry: 0, rz: 0, scale: 0.82, delay: 0 },
-};

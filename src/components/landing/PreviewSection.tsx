@@ -34,18 +34,18 @@ export function PreviewSection() {
         <div className="av-preview__head">
           <Reveal className="av-preview__head-copy">
             <div className="av-section__label">
-              <span>04</span>
+              <span>03</span>
               <i />
               <span>A closer look at APIvue</span>
             </div>
             <h2 id="av-preview-title">
-              The whole picture,
+              Five sources,
               <br />
               <em>without the tab-switching.</em>
             </h2>
             <p>
-              A single working surface for the platforms you use. Explore the preview
-              across overview, activity and sources.
+              A single working surface for the platforms you use across all four
+              kingdoms. Explore the preview across overview, activity and sources.
             </p>
           </Reveal>
 

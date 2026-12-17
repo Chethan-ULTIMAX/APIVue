@@ -14,7 +14,7 @@ const faqs = [
   {
     question: 'Which platforms does APIvue work with?',
     answer:
-      'APIvue is designed around the wider developer ecosystem: code hosting, competitive programming, problem solving and practice platforms. This page uses GitHub, LeetCode, Codeforces, HackerRank, CodeChef and AtCoder as examples. Platform availability in the product is shown where connections are offered.',
+      'APIvue is designed around the wider developer ecosystem: code hosting, competitive programming, problem solving and security practice. This page uses GitHub, Codeforces, LeetCode, TryHackMe and Hack The Box as its five example sources. Platform availability in the product is shown where connections are offered.',
   },
   {
     question: 'Is APIvue a replacement for GitHub or LeetCode?',
@@ -27,9 +27,9 @@ const faqs = [
       'No. Every dashboard panel on this page is a frontend-only illustration built with representative sample data. It demonstrates how connected developer information could be presented; it is not reading a live account.',
   },
   {
-    question: 'What does “connected ecosystem” mean here?',
+    question: 'What are the four kingdoms?',
     answer:
-      'It means a shared model across services. Instead of six unrelated dashboards, the same developer activity is translated into a common vocabulary and shown in one coherent context — repositories, problem solving, contests and practice together.',
+      'Development, CP & DSA, Cybersecurity and APIvue. Each is a distinct region of the journey with its own architecture and platform cores. The route branches inside the competitive programming and cybersecurity kingdoms, then rejoins before all five source paths converge on the APIvue core.',
   },
   {
     question: 'Can more platforms be added?',
@@ -42,13 +42,13 @@ export function FaqSection() {
   const [open, setOpen] = useState(0);
 
   return (
-    <section className="av-section av-faq" id="about" aria-labelledby="av-faq-title">
+    <section className="av-section av-faq" id="faq" aria-labelledby="av-faq-title">
       <div className="av-shell av-faq__grid">
         <Reveal className="av-faq__intro">
           <div className="av-section__label">
-            <span>05</span>
+            <span>06</span>
             <i />
-            <span>About APIvue</span>
+            <span>FAQ</span>
           </div>
           <h2 id="av-faq-title">
             Questions,

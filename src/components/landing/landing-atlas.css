@@ -1,0 +1,521 @@
+/* ============================================================
+   APIvue landing — four kingdoms atlas and About APIvue
+   ------------------------------------------------------------
+   Editorial additions for the five-platform, four-kingdom
+   narrative. Scoped to the landing page namespace.
+   ============================================================ */
+
+/* ------------------------------------------------------------
+   01 — Four kingdoms atlas
+   ------------------------------------------------------------ */
+
+.av-atlas {
+  margin-top: clamp(44px, 5.5vw, 76px);
+  border-top: 1px solid rgba(62, 99, 131, 0.14);
+}
+
+.av-atlas__kingdom {
+  --atlas-accent: #526b7e;
+  position: relative;
+  display: grid;
+  grid-template-columns: 76px minmax(0, 1fr);
+  gap: clamp(16px, 2.6vw, 40px);
+  padding: clamp(28px, 3.4vw, 46px) clamp(10px, 1.6vw, 22px);
+  border-bottom: 1px solid rgba(62, 99, 131, 0.12);
+  overflow: hidden;
+  isolation: isolate;
+}
+
+.av-atlas__kingdom::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  background: linear-gradient(90deg, rgba(255, 255, 255, 0.68), rgba(255, 255, 255, 0) 66%);
+  opacity: 0;
+  transition: opacity 0.45s var(--av-ease);
+}
+
+.av-atlas__kingdom:hover::before {
+  opacity: 1;
+}
+
+.av-atlas__kingdom--development {
+  --atlas-accent: #526b7e;
+}
+
+.av-atlas__kingdom--cp {
+  --atlas-accent: #6a8aa8;
+}
+
+.av-atlas__kingdom--security {
+  --atlas-accent: #5f9398;
+}
+
+.av-atlas__kingdom--apivue {
+  --atlas-accent: #3e6383;
+}
+
+.av-atlas__rail {
+  position: relative;
+  z-index: 1;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 12px;
+  padding-top: 6px;
+}
+
+.av-atlas__rail span {
+  font-size: 11px;
+  font-weight: 700;
+  letter-spacing: 0.1em;
+  color: var(--atlas-accent);
+}
+
+.av-atlas__rail i {
+  width: 1px;
+  flex: 1;
+  min-height: 40px;
+  background: linear-gradient(180deg, var(--atlas-accent), rgba(62, 99, 131, 0));
+  opacity: 0.5;
+}
+
+.av-atlas__body {
+  position: relative;
+  z-index: 1;
+  max-width: 920px;
+}
+
+.av-atlas__head {
+  display: flex;
+  align-items: baseline;
+  flex-wrap: wrap;
+  gap: 10px 18px;
+}
+
+.av-atlas__head h3 {
+  font-size: clamp(22px, 2.5vw, 34px);
+  font-weight: 700;
+  line-height: 1.05;
+  letter-spacing: -0.035em;
+  color: var(--av-ink);
+}
+
+.av-atlas__tagline {
+  font-size: 9px;
+  font-weight: 500;
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+  color: var(--av-muted);
+}
+
+.av-atlas__body > p {
+  margin-top: 10px;
+  max-width: 62ch;
+  font-size: 14px;
+  line-height: 1.62;
+  color: var(--av-text);
+}
+
+.av-atlas__platforms {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin-top: 20px;
+}
+
+.av-atlas__platform {
+  display: inline-flex;
+  align-items: center;
+  gap: 9px;
+  padding: 6px 13px 6px 7px;
+  border: 1px solid rgba(213, 225, 234, 0.95);
+  border-radius: 999px;
+  background: rgba(249, 252, 254, 0.82);
+  box-shadow: 0 8px 18px -16px rgba(23, 43, 58, 0.4);
+}
+
+.av-atlas__platform i {
+  display: grid;
+  place-items: center;
+  width: 26px;
+  height: 26px;
+  flex: 0 0 auto;
+  border-radius: 8px;
+  background: rgba(106, 138, 168, 0.12);
+  color: var(--av-blue-deep);
+}
+
+.av-atlas__platform i svg {
+  width: 13px;
+  height: 13px;
+}
+
+.av-atlas__platform b {
+  font-size: 11.5px;
+  font-weight: 500;
+  color: var(--av-ink);
+}
+
+.av-atlas__platform em {
+  padding-left: 9px;
+  border-left: 1px solid rgba(213, 225, 234, 0.95);
+  font-style: normal;
+  font-size: 8px;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--av-muted);
+}
+
+.av-atlas__platform--ink i {
+  background: var(--av-ink);
+  color: var(--av-white);
+}
+
+.av-atlas__platform--blue i {
+  background: rgba(106, 138, 168, 0.2);
+  color: var(--av-blue-deep);
+}
+
+.av-atlas__platform--slate i {
+  background: rgba(82, 107, 126, 0.14);
+  color: #3e6383;
+}
+
+.av-atlas__platform--teal i {
+  background: rgba(95, 147, 152, 0.18);
+  color: #3f7478;
+}
+
+.av-atlas__platform--indigo i {
+  background: rgba(110, 127, 164, 0.18);
+  color: #4f5f86;
+}
+
+.av-atlas__platform--central {
+  border-color: transparent;
+  background: linear-gradient(135deg, #22394b, #172b3a);
+}
+
+.av-atlas__platform--central i {
+  background: rgba(247, 250, 252, 0.12);
+  color: #f5f8fa;
+}
+
+.av-atlas__platform--central b {
+  color: #f5f8fa;
+}
+
+.av-atlas__platform--central em {
+  border-left-color: rgba(213, 225, 234, 0.24);
+  color: rgba(213, 225, 234, 0.72);
+}
+
+.av-atlas__mark {
+  position: absolute;
+  right: clamp(8px, 2vw, 34px);
+  bottom: -0.18em;
+  z-index: 0;
+  font-size: clamp(90px, 12vw, 180px);
+  font-weight: 700;
+  line-height: 1;
+  letter-spacing: -0.07em;
+  color: var(--atlas-accent);
+  opacity: 0.07;
+  pointer-events: none;
+  user-select: none;
+}
+
+/* ------------------------------------------------------------
+   05 — About APIvue
+   ------------------------------------------------------------ */
+
+.av-about {
+  background:
+    radial-gradient(72% 64% at 82% 16%, rgba(255, 255, 255, 0.74), transparent 70%),
+    linear-gradient(180deg, #eef4f8 0%, #e5eef5 100%);
+}
+
+.av-about__grid {
+  display: grid;
+  grid-template-columns: minmax(0, 1.02fr) minmax(0, 0.98fr);
+  gap: clamp(40px, 6vw, 96px);
+  align-items: start;
+}
+
+.av-about__intro h2 {
+  margin-top: clamp(20px, 2.4vw, 28px);
+  font-size: clamp(40px, 4.6vw, 64px);
+  font-weight: 700;
+  line-height: 0.98;
+  letter-spacing: -0.05em;
+  color: var(--av-ink);
+  text-wrap: balance;
+}
+
+.av-about__intro > p {
+  margin-top: 18px;
+  max-width: 52ch;
+  font-size: 14.5px;
+  line-height: 1.66;
+  color: var(--av-text);
+}
+
+.av-about__intro > p + p {
+  margin-top: 12px;
+}
+
+.av-about__signature {
+  display: flex;
+  align-items: center;
+  gap: 13px;
+  margin-top: clamp(28px, 3.4vw, 42px);
+  padding-top: clamp(20px, 2.4vw, 28px);
+  border-top: 1px solid rgba(62, 99, 131, 0.14);
+}
+
+.av-about__mark {
+  display: grid;
+  place-items: center;
+  width: 42px;
+  height: 42px;
+  flex: 0 0 auto;
+  border-radius: 12px;
+  background: var(--av-ink);
+  color: var(--av-white);
+}
+
+.av-about__mark svg {
+  width: 22px;
+  height: 22px;
+}
+
+.av-about__signature > div {
+  display: flex;
+  flex-direction: column;
+  gap: 3px;
+}
+
+.av-about__signature strong {
+  font-size: 14px;
+  font-weight: 700;
+  letter-spacing: -0.01em;
+  color: var(--av-ink);
+}
+
+.av-about__signature > div > span {
+  font-size: 8.5px;
+  font-weight: 500;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: var(--av-muted);
+}
+
+.av-about__panel {
+  position: relative;
+  overflow: hidden;
+  padding: clamp(26px, 3.2vw, 42px);
+  border: 1px solid rgba(62, 99, 131, 0.14);
+  border-radius: var(--av-radius);
+  background: rgba(247, 250, 252, 0.76);
+  box-shadow:
+    0 1px 0 rgba(255, 255, 255, 0.92) inset,
+    0 38px 80px -64px rgba(23, 43, 58, 0.5);
+  -webkit-backdrop-filter: blur(10px);
+  backdrop-filter: blur(10px);
+}
+
+.av-about__orbit {
+  position: absolute;
+  top: -30%;
+  right: -18%;
+  display: grid;
+  place-items: center;
+  width: clamp(220px, 26vw, 340px);
+  aspect-ratio: 1;
+  opacity: 0.42;
+  pointer-events: none;
+}
+
+.av-about__orbit i {
+  position: absolute;
+  inset: 0;
+  border: 1px solid rgba(106, 138, 168, 0.26);
+  border-radius: 50%;
+}
+
+.av-about__orbit i:nth-child(2) {
+  inset: 18%;
+}
+
+.av-about__orbit i:nth-child(3) {
+  inset: 36%;
+}
+
+.av-about__orbit span {
+  display: grid;
+  place-items: center;
+  width: 34%;
+  aspect-ratio: 1;
+  border: 1px solid rgba(106, 138, 168, 0.24);
+  border-radius: 50%;
+  background: radial-gradient(circle at 40% 34%, #f7fbfd, #cfe2ee);
+  font-size: 16px;
+  font-weight: 700;
+  letter-spacing: -0.03em;
+  color: var(--av-blue-deep);
+}
+
+.av-about__facts {
+  position: relative;
+  z-index: 1;
+  display: grid;
+}
+
+.av-about__fact {
+  display: grid;
+  gap: 7px;
+  padding: clamp(18px, 2vw, 24px) 0;
+  border-bottom: 1px solid rgba(62, 99, 131, 0.12);
+}
+
+.av-about__fact:first-child {
+  padding-top: 0;
+}
+
+.av-about__fact:last-child {
+  padding-bottom: 0;
+  border-bottom: 0;
+}
+
+.av-about__fact > span {
+  font-size: 8px;
+  font-weight: 600;
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+  color: var(--av-blue);
+}
+
+.av-about__fact strong {
+  font-size: clamp(15px, 1.35vw, 18px);
+  font-weight: 500;
+  line-height: 1.32;
+  letter-spacing: -0.015em;
+  color: var(--av-ink);
+}
+
+.av-about__fact p {
+  max-width: 46ch;
+  font-size: 12.5px;
+  line-height: 1.6;
+  color: var(--av-text);
+}
+
+/* ------------------------------------------------------------
+   Five-source relay sizing (legacy section, kept coherent)
+   ------------------------------------------------------------ */
+
+.av-relay__stage {
+  grid-template-columns: repeat(5, minmax(0, 1fr));
+}
+
+/* ------------------------------------------------------------
+   Responsive
+   ------------------------------------------------------------ */
+
+@media (max-width: 1050px) {
+  .av-about__grid {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 38px;
+  }
+
+  .av-about__panel {
+    max-width: 780px;
+  }
+}
+
+@media (max-width: 900px) {
+  .av-atlas__kingdom {
+    grid-template-columns: 48px minmax(0, 1fr);
+    gap: 16px;
+  }
+
+  .av-atlas__head h3 {
+    font-size: clamp(21px, 3.6vw, 28px);
+  }
+
+  .av-about__intro h2 {
+    font-size: clamp(38px, 7vw, 54px);
+  }
+}
+
+@media (max-width: 640px) {
+  .av-atlas__kingdom {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 0;
+    padding: 26px 2px;
+  }
+
+  .av-atlas__rail {
+    display: none;
+  }
+
+  .av-atlas__mark {
+    right: 2px;
+    bottom: 0;
+    font-size: 76px;
+    opacity: 0.05;
+  }
+
+  .av-atlas__head {
+    gap: 6px 12px;
+  }
+
+  .av-atlas__head h3 {
+    font-size: 23px;
+  }
+
+  .av-atlas__tagline {
+    font-size: 8px;
+    letter-spacing: 0.12em;
+  }
+
+  .av-atlas__body > p {
+    font-size: 13px;
+  }
+
+  .av-atlas__platform {
+    padding: 5px 10px 5px 5px;
+  }
+
+  .av-atlas__platform em {
+    display: none;
+  }
+
+  .av-about__panel {
+    padding: 22px 20px;
+    border-radius: 20px;
+  }
+
+  .av-about__orbit {
+    opacity: 0.3;
+  }
+
+  .av-about__intro h2 {
+    margin-top: 18px;
+    font-size: clamp(34px, 10vw, 46px);
+  }
+
+  .av-about__intro > p {
+    font-size: 13.6px;
+  }
+
+  .av-about__fact strong {
+    font-size: 15px;
+  }
+
+  .av-about__fact p {
+    font-size: 12px;
+  }
+}

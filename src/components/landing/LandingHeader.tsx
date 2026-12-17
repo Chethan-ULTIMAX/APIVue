@@ -6,8 +6,8 @@ import { ApiVueMark, Wordmark } from './primitives';
 const NAV_ITEMS = [
   { label: 'Platform', href: '#platform', id: 'platform' },
   { label: 'Ecosystem', href: '#ecosystem', id: 'ecosystem' },
-  { label: 'Features', href: '#features', id: 'features' },
   { label: 'About', href: '#about', id: 'about' },
+  { label: 'FAQ', href: '#faq', id: 'faq' },
 ];
 
 export function LandingHeader() {

@@ -30,18 +30,18 @@ export function FinalCta() {
       <div className="av-shell av-final__inner">
         <Reveal className="av-final__content">
           <div className="av-final__label">
-            <span>The connected view</span>
+            <span>The connected world</span>
             <i />
             <span>API / 2026</span>
           </div>
           <h2 id="av-final-title">
-            Everything <em>connected.</em>
+            Build. Solve. Secure.
             <br />
-            A clearer way forward.
+            <em>Connect.</em>
           </h2>
           <p>
-            Bring your developer world into view — and keep it in view as it grows.
-            One connected ecosystem, built around the work you already do.
+            Your developer universe, brought together. Five platforms, four kingdoms and
+            one connected intelligence — all in view, and all in one place.
           </p>
           <div className="av-final__actions">
             <Link to="/explore" className="av-button av-button--ink av-button--lg">
@@ -63,7 +63,7 @@ export function FinalCta() {
                 </span>
               ))}
             </div>
-            <span>Every source, brought into one view.</span>
+            <span>Every source, brought into one world.</span>
           </div>
         </Reveal>
       </div>
@@ -85,7 +85,7 @@ export function LandingFooter() {
               <span className="av-footer__mark"><ApiVueMark /></span>
               <Wordmark />
             </a>
-            <p>A unified view of the developer world.</p>
+            <p>A connected universe for the developer world.</p>
             <span className="av-footer__status">
               <i />
               Independent developer project
@@ -95,10 +95,10 @@ export function LandingFooter() {
           <div className="av-footer__columns">
             <div className="av-footer__column">
               <span className="av-footer__column-title">Platform</span>
-              <a href="#platform">Everything connected</a>
-              <a href="#ecosystem">Unified view</a>
-              <a href="#features">Built for developers</a>
+              <a href="#platform">Four kingdoms</a>
+              <a href="#ecosystem">Connected view</a>
               <a href="#preview">A closer look</a>
+              <a href="#features">Beyond platforms</a>
             </div>
             <div className="av-footer__column">
               <span className="av-footer__column-title">Product</span>
@@ -111,7 +111,8 @@ export function LandingFooter() {
             </div>
             <div className="av-footer__column">
               <span className="av-footer__column-title">More</span>
-              <a href="#about">Questions</a>
+              <a href="#about">About APIvue</a>
+              <a href="#faq">Questions</a>
               <a href="#top">Back to top</a>
               <a href={REPO_URL} target="_blank" rel="noreferrer">
                 Follow the build <ArrowUpRight size={11} aria-hidden="true" />
@@ -128,7 +129,7 @@ export function LandingFooter() {
         <div className="av-footer__bottom">
           <span>© 2026 APIvue</span>
           <span className="av-footer__bottom-note">
-            Designed as one connected view of developer activity. Sample data shown.
+            Designed as one connected developer universe. Sample data shown.
           </span>
           <a href="#top" className="av-footer__top-link">
             Back to top
