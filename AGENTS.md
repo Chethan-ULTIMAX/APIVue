@@ -1,0 +1,1 @@
+The landing's 3D world uses Three.js; before changing its rendering or performance, read the `3d-game` skill. Why: WebGL issues often come from interactions beyond the edited object.
